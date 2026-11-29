@@ -5,6 +5,9 @@ int main(int argc, char *argv[]) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    printf("Привет, argc = %d\n", argc);
+    if (argc == NULL || argv == NULL){
+        printf("")
+    }
+
     return 0;
 }
