@@ -148,7 +148,7 @@ void convertOperator(char first[], char second[],
         }
     }
 
-    // Базис 4 — полином Жегалкина
+    // Базис 4 полином Жегалкина
 
     else if (basis == 4){
 
