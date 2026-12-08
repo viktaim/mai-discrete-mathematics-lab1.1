@@ -4,15 +4,15 @@
 #include <string.h>
 #include "bases.h"
 
-// 1 — {&, |, !} — конъюнкция, дизъюнкция, инверсия
-// 2 — {/} — стрелка Пирса
-// 3 — {#} — штрих Шеффера
-// 4 — {^, &, 1} — полином Жегалкина
+// 1 - {&, |, !} - конъюнкция, дизъюнкция, инверсия
+// 2 - {/} - стрелка Пирса
+// 3 - {#} - штрих Шеффера
+// 4 - {^, &, 1} - полином Жегалкина
 
 
-// Отрицание в выбранном базисе
 
 void makeNot(char first[], int basis, char result[]){
+    // Отрицание в выбранном базисе
 
     if (basis == 1){
         snprintf(result, MAX_EXPRESSION, "!%s", first);
@@ -28,9 +28,10 @@ void makeNot(char first[], int basis, char result[]){
 }
 
 
-// Конъюнкция в выбранном базисе
+
 
 void makeAnd(char first[], char second[], int basis, char result[]){
+    // конъюнкция в выбранном базисе
 
     if (basis == 1){
         snprintf(result, MAX_EXPRESSION, "(%s&%s)", first, second);
@@ -50,9 +51,9 @@ void makeAnd(char first[], char second[], int basis, char result[]){
 }
 
 
-// Дизъюнкция в выбранном базисе
 
 void makeOr(char first[], char second[], int basis, char result[]){
+    // Дизъюнкция в выбранном базисе
 
     if (basis == 1){
         snprintf(result, MAX_EXPRESSION, "(%s|%s)", first, second);
@@ -72,10 +73,9 @@ void makeOr(char first[], char second[], int basis, char result[]){
 }
 
 
-// Преобразование одного оператора в выбранный базис
 
-void convertOperator(char first[], char second[],
-                     char operation, int basis, char result[]){
+void convertOperator(char first[], char second[], char operation, int basis, char result[]){
+    // Преобразование одного оператора в выбранный базис
 
     result[0] = '\0';
 
@@ -85,7 +85,7 @@ void convertOperator(char first[], char second[],
     char temp1[MAX_EXPRESSION];
     char temp2[MAX_EXPRESSION];
 
-    // Базисы 1, 2 и 3
+    // Базисы 1 2 3
 
     if (basis >= 1 && basis <= 3){
 
@@ -148,7 +148,7 @@ void convertOperator(char first[], char second[],
         }
     }
 
-    // Базис 4 полином Жегалкина
+    // базис 4
 
     else if (basis == 4){
 
@@ -201,10 +201,9 @@ void convertOperator(char first[], char second[],
 }
 
 
-// Преобразование всей формулы в выбранный базис
 
-int convertFormulaToBasis(char formula[], int count,
-                          int basis, char result[]){
+int convertFormulaToBasis(char formula[], int count, int basis, char result[]){
+    // Преобразование всей формулы в выбранный базис
 
     if (count <= 0 || basis < 1 || basis > 4){
         return 0;
